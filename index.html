@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ilakiya | Web Developer Portfolio</title>
+  <meta name="description" content="Portfolio showcasing skills, projects, and experience of Ilakiya, a web developer." />
+  <meta name="color-scheme" content="light dark">
+  <style>
+    
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    :root{
+      --bg: #0b1020;           
+      --panel: #121a33;
+      --text: #dfe7ff;
+      --muted: #a6b2d9;
+      --brand: #6aa9ff;
+      --brand-2: #8e7dff;
+      --ok: #29d697;
+      --warn: #ffd166;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --ring: 0 0 0 3px #6aa9ff55;
+    }
+    :root.light{
+      --bg: #f7f9fc;          
+      --panel: #ffffff;
+      --text: #121a33;
+      --muted: #4b5568;
+      --brand: #2b6de8;
+      --brand-2: #7c4dff;
+      --ok: #0f9d58;
+      --warn: #b7791f;
+      --shadow: 0 10px 24px rgba(2, 14, 40, .1);
+      --ring: 0 0 0 3px #2b6ee82e;
+    }
+
+    body { background: radial-gradient(1200px 700px at 10% -10%, #6aa9ff22, transparent 60%),
+                         radial-gradient(900px 500px at 100% 10%, #8e7dff22, transparent 60%),
+                         var(--bg);
+           color: var(--text); }
+
+    
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+    header{ position: sticky; top: 0; backdrop-filter: saturate(1.2) blur(8px); background: color-mix(in srgb, var(--bg) 70%, transparent); z-index: 50; border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+    .nav{ display:flex; align-items:center; justify-content:space-between; gap: 1rem; padding: .9rem 0; }
+    .brand{ display:flex; align-items:center; gap:.7rem; font-weight:700; letter-spacing:.3px; }
+    .logo{ width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#fff; font-weight:800; box-shadow: var(--shadow); }
+    .links{ display:flex; flex-wrap:wrap; gap:.6rem; }
+    .links a{ padding:.55rem .9rem; border-radius:999px; color:var(--muted); font-weight:600; }
+    .links a:hover, .links a:focus{ color:var(--text); background: color-mix(in srgb, var(--brand) 16%, transparent); outline: none; box-shadow: var(--ring); }
+    .actions{ display:flex; align-items:center; gap:.6rem; }
+    .btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.6rem .9rem; border-radius: 12px; border:1px solid color-mix(in srgb, var(--text) 14%, transparent); background: color-mix(in srgb, var(--panel) 70%, transparent); color: var(--text); font-weight:600; box-shadow: var(--shadow); }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.primary{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); border: none; }
+
+    
+    .hero{ padding: clamp(2rem, 5vw, 4rem) 0 2rem; }
+    .grid{ display:grid; gap: 2rem; }
+    @media (min-width: 900px){ .grid{ grid-template-columns: 1.2fr .8fr; align-items: center; } }
+    .tag{ display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .7rem; border-radius: 999px; border:1px solid color-mix(in srgb, var(--text) 16%, transparent); color:var(--muted); font-weight:700; letter-spacing:.3px; }
+    .title{ font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15; margin: .6rem 0 1rem; }
+    .lead{ color: var(--muted); font-size: 1.05rem; }
+    .hero-cta{ display:flex; gap:.8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .avatar{ width:min(260px, 70%); aspect-ratio: 1/1; border-radius: 30px; margin-inline:auto; background: linear-gradient(135deg, var(--brand), var(--brand-2)); padding:6px; box-shadow: var(--shadow); }
+    .avatar img{ border-radius: 24px; width:100%; height:100%; object-fit: cover; }
+
+    
+    section{ padding: 3.2rem 0; }
+    .section-head{ display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom: 1.4rem; }
+    .section-head h2{ font-size: clamp(1.4rem, 3.6vw, 2rem); margin: 0; }
+    .sub{ color: var(--muted); }
+
+    .cards{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card{ background: color-mix(in srgb, var(--panel) 80%, transparent); border:1px solid color-mix(in srgb, var(--text) 14%, transparent); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); transition: transform .2s ease; }
+    .card:hover{ transform: translateY(-3px); }
+    .card h3{ margin-top: .2rem; }
+
+    
+    .pills{ display:flex; flex-wrap: wrap; gap:.5rem; }
+    .pill{ padding:.4rem .65rem; border-radius:999px; font-weight:600; background: color-mix(in srgb, var(--brand) 14%, transparent); border:1px solid color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); }
+
+   
+    .timeline{ position: relative; margin-left:.5rem; }
+    .timeline::before{ content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background: color-mix(in srgb, var(--text) 18%, transparent); }
+    .t-item{ position:relative; padding-left:2.2rem; margin: 1rem 0; }
+    .t-item::before{ content:""; position:absolute; left:4px; top:.35rem; width:16px; height:16px; border-radius:50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); }
+
+    
+    .project-cover{ border-radius: 14px; aspect-ratio: 16/9; object-fit: cover; border:1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+    .meta{ display:flex; align-items:center; gap:.9rem; color: var(--muted); font-size:.95rem; }
+    .meta span{ display:inline-flex; align-items:center; gap:.35rem; }
+
+    
+    form{ display:grid; gap:.8rem; }
+    input, textarea { width:100%; padding:.85rem 1rem; border-radius: 12px; border:1px solid color-mix(in srgb, var(--text) 16%, transparent); background: color-mix(in srgb, var(--panel) 60%, transparent); color: var(--text); }
+    input:focus, textarea:focus{ outline:none; box-shadow: var(--ring); }
+
+   
+    footer{ padding:2rem 0; color: var(--muted); border-top:1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+    .footer-grid{ display:grid; gap:1rem; grid-template-columns: 1fr; }
+    @media (min-width: 700px){ .footer-grid{ grid-template-columns: 1fr auto; align-items: center; } }
+
+    .hide { display: none; }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="logo" aria-hidden="true">IR</span>
+        <span>Ilakiya • Developer</span>
+      </a>
+      <nav class="links" aria-label="Site links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="btn" id="themeToggle" aria-pressed="false" aria-label="Toggle theme">🌓 Theme</button>
+        <a class="btn primary" href="#contact">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    
+    <section class="hero container grid" aria-label="Intro">
+      <div>
+        <span class="tag">Web Developer • Java • SQL</span>
+        <h1 class="title">Hi, I'm <span style="color:var(--brand)">Ilakiya</span>—I build fast, accessible web apps.</h1>
+        <p class="lead">I’m a developer focused on crafting clean UIs and robust backends. I enjoy solving real problems—from billing systems to hotel and movie ticket management apps.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#projects">See Projects</a>
+          <a class="btn" href="#about">About Me</a>
+          <a class="btn" download href="resume.pdf" aria-label="Download resume (PDF)">⬇️ Resume</a>
+        </div>
+        <div class="meta" style="margin-top:1rem">
+          <span>📍 India</span>
+          <span>💼 Open to internships & SDE roles</span>
+        </div>
+      </div>
+      <div class="avatar" aria-hidden="true">
+        
+        <img src="https://avatars.githubusercontent.com/u/187481293?v=4" alt="Abstract developer desk" />
+      </div>
+    </section>
+
+    
+    <section id="about" class="container" aria-label="About Me">
+      <div class="section-head">
+        <h2>About Me</h2>
+        <p class="sub">Background • Education • Strengths</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Background</h3>
+          <p>I’m a dedicated web developer who loves turning ideas into practical products. I’ve built systems like <strong>Hotel Management</strong>, <strong>Movie Ticket Booking</strong>, and a <strong>Grocery Billing</strong> module with database connectivity.</p>
+        </article>
+        <article class="card">
+          <h3>Education</h3>
+          <p><strong>B.E. Computer Science</strong> — Expected 2026. Passionate about applied AI/ML and backend engineering.</p>
+        </article>
+        <article class="card">
+          <h3>What I bring</h3>
+          <ul>
+            <li>Clean, maintainable code and readable docs</li>
+            <li>Strong SQL & data modeling fundamentals</li>
+            <li>UI accessibility and performance mindset</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="skills" class="container" aria-label="Skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p class="sub">Tech I use regularly</p>
+      </div>
+      <div class="card">
+        <div class="pills">
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Java</span>
+          <span class="pill">SQL / SQL Server</span>
+          <span class="pill">JDBC</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Git & GitHub</span>
+          <span class="pill">Responsive Design</span>
+          <span class="pill">Accessibility (a11y)</span>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="projects" class="container" aria-label="Projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p class="sub">Selected work and accomplishments</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img class="project-cover" src="https://th.bing.com/th/id/OIP.eOhotWUUq5XWVG6az-2HeQHaEw?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Screenshot placeholder" />
+          <h3>Responsive landing page</h3>
+          <p>A modern and fully responsive landing page built with HTML, CSS, and JavaScript. Features include clean UI, mobile-first design, smooth navigation, and interactive elements for an engaging user experience.</p>
+          <div class="meta">
+            <span>🛠️ HTML, CSS, JavaScript</span>
+            <span>⭐ Role: Full‑stack</span>
+          </div>
+          <p><a class="btn" href="https://ilakiya22.github.io/PRODIGY_WD_01/" aria-label="Open project repo">Live Demo</a></p>
+        </article>
+        <article class="card">
+          <img class="project-cover" src="https://as2.ftcdn.net/v2/jpg/01/34/59/53/1000_F_134595318_krCNHoUx2KWoFZhFPGtJQg6Bv6dkrBMR.jpg" alt="Cinema seats" />
+          <h3>Stop Watch</h3>
+          <p>A simple and interactive Stopwatch app built with HTML, CSS, and JavaScript. Includes Start, Stop, Reset, and Lap functionalities with a clean responsive design.</p>
+          <div class="meta">
+            <span>🛠️ HTML, CSS, JavaScript</span>
+            <span>⭐ Role: Frontend</span>
+          </div>
+          <p><a class="btn" href="#">Live Demo</a></p>
+        </article>
+        <article class="card">
+          <img class="project-cover" src="https://t4.ftcdn.net/jpg/02/31/67/27/360_F_231672799_eKT4LVsU3H4tB1ijPuGi2BwEqMVdHN2l.jpg" alt="Grocery billing" />
+          <h3>Tic Tac Toe</h3>
+          <p>A classic Tic Tac Toe game built with HTML, CSS, and JavaScript. Features include two-player mode, dynamic win detection, and responsive UI for smooth gameplay.</p>
+          <div class="meta">
+            <span>🛠️ HTML, CSS, JavaScript</span>
+            <span>⭐ Role: Frontend</span>
+          </div>
+          <p><a class="btn" href="https://ilakiya22.github.io/PRODIGY_WD_03/">Live Demo</a></p>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="experience" class="container" aria-label="Experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p class="sub">Internships • Volunteering • Highlights</p>
+      </div>
+      <div class="card timeline">
+        <div class="t-item">
+          <h3>Prodigy Infotech — Web Dev Intern</h3>
+          <p class="sub">2025 • Built responsive UIs and portfolio site as part of Task‑04.</p>
+        </div>
+        
+        <div class="t-item">
+          <h3>Personal Projects</h3>
+          <p class="sub">2024–2025 • Multiple Java + SQL projects and a groundwater saving game.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contact" class="container" aria-label="Contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p class="sub">Let’s collaborate</p>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr; gap:1rem;">
+        <form id="contactForm" class="card" aria-labelledby="contactHeading">
+          <h3 id="contactHeading" class="sr-only">Contact form</h3>
+          <label>
+            <span class="sr-only">Your name</span>
+            <input required name="name" placeholder="Your name" />
+          </label>
+          <label>
+            <span class="sr-only">Your email</span>
+            <input required type="email" name="email" placeholder="Your email" />
+          </label>
+          <label>
+            <span class="sr-only">Message</span>
+            <textarea required name="message" placeholder="Tell me about your project" rows="5"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Send Message</button>
+          <p id="formMsg" class="sub" role="status" aria-live="polite"></p>
+        </form>
+        <div class="card">
+          <h3>Reach me</h3>
+          <p>📧 <a href="mailto:you@example.com">ilakiyaramukutty22@gmail.com</a></p>
+          <p>🔗 <a href="https://github.com/Ilakiya22">github.com/your-handle</a> <br>• <a href="https://www.linkedin.com/in/ilakiya-ramakrishnan-47048b302/">linkedin.com/in/your-handle</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <p>© <span id="year"></span> Ilakiya. All rights reserved.</p>
+      <div class="pills">
+        <span class="pill">Performance‑minded</span>
+        <span class="pill">Accessible</span>
+        <span class="pill">Responsive</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    
+    const root = document.documentElement;
+    const key = 'prefers-light';
+    function applyTheme(){
+      if(localStorage.getItem(key)==='true') root.classList.add('light');
+      else root.classList.remove('light');
+    }
+    document.getElementById('themeToggle').addEventListener('click', (e)=>{
+      const next = !(localStorage.getItem(key)==='true');
+      localStorage.setItem(key, String(next));
+      e.currentTarget.setAttribute('aria-pressed', String(next));
+      applyTheme();
+    });
+    applyTheme();
+
+    
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+
+   
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      
+      msg.textContent = `Thanks, ${data.name}! I will reply to ${data.email} soon.`;
+      form.reset();
+      setTimeout(()=> msg.textContent = '', 5000);
+    });
+
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
